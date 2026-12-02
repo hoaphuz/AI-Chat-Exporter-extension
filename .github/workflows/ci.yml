@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Kiểm tra phiên bản
+        run: node scripts/check-version.mjs
+
+      - name: Build bản Chrome và Firefox
+        run: node scripts/build.mjs
+
+      - name: Lint bản Firefox (web-ext)
+        run: npx --yes web-ext@8 lint --source-dir dist/firefox
+
+      - name: Cài Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Chạy kiểm thử trên trang mô phỏng
+        run: node tests/run.mjs
+
+      - name: Lưu kết quả kiểm thử (md/html/png)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output
+          path: tests/output/
+          if-no-files-found: ignore
+
+      - name: Lưu bản build
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-zips
+          path: dist/*.zip

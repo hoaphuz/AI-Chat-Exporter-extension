@@ -1,0 +1,20 @@
+name: "✨ Đề xuất tính năng / hỗ trợ trang mới"
+description: Gợi ý tính năng mới hoặc trang AI mới cần hỗ trợ (Gemini, Perplexity, Copilot…).
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Bạn muốn có gì?
+      placeholder: "Ví dụ: hỗ trợ xuất Gemini; tuỳ chọn nhúng ảnh vào file HTML…"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Dùng trong trường hợp nào?
+  - type: input
+    id: url
+    attributes:
+      label: Địa chỉ trang (nếu là trang mới)
+      placeholder: https://gemini.google.com/app

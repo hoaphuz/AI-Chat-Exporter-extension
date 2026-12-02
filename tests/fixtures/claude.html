@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Debounce trong JavaScript - Claude</title>
+<style>
+  .whitespace-pre-wrap { white-space: pre-wrap; }
+  .collapsed { display: none; }
+  .row { display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <div data-test-render-count="1">
+    <div class="group relative">
+      <div data-testid="user-message"><p class="whitespace-pre-wrap">Viết hàm debounce bằng JavaScript và giải thích ngắn gọn.</p></div>
+    </div>
+  </div>
+  <div data-test-render-count="1">
+    <div data-is-streaming="false">
+      <div class="font-claude-response">
+        <div class="thinking"><div class="row"><span>Đã suy nghĩ</span><button>Hiện</button></div><div class="collapsed">Nội dung suy nghĩ ẩn — không được xuất</div></div>
+        <div>
+          <p class="whitespace-normal">Dưới đây là một cài đặt <strong>debounce</strong> gọn gàng:</p>
+          <div class="relative flex flex-col">
+            <div class="text-text-500 text-xs">javascript</div>
+            <div class="row"><button>Copy</button></div>
+            <pre class="code-block__code"><code class="language-javascript">function debounce(fn, wait = 300) {
+  let t;
+  return (...args) =&gt; {
+    clearTimeout(t);
+    t = setTimeout(() =&gt; fn(...args), wait);
+  };
+}</code></pre>
+          </div>
+          <h2>Cách hoạt động</h2>
+          <ol>
+            <li>Mỗi lần gọi, hủy hẹn giờ cũ.</li>
+            <li>Đặt hẹn giờ mới sau <code>wait</code> ms.</li>
+          </ol>
+          <p>Ví dụ có chứa ba dấu backtick: <code>```</code>.</p>
+          <pre><code class="language-markdown">```js
+console.log('lồng code fence');
+```</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-test-render-count="1">
+    <div data-testid="user-message"><p class="whitespace-pre-wrap">Còn throttle?</p></div>
+  </div>
+  <div data-test-render-count="1">
+    <div class="font-claude-response"><p>Throttle giới hạn tần suất gọi: <em>tối đa một lần</em> mỗi khoảng thời gian.</p></div>
+  </div>
+</main>
+</body>
+</html>

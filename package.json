@@ -1,0 +1,24 @@
+{
+  "name": "ai-chat-exporter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tiện ích trình duyệt xuất hội thoại AI (Google AI Mode, ChatGPT, Claude) sang Markdown/HTML/JSON",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint:firefox": "npx --yes web-ext@8 lint --source-dir dist/firefox",
+    "run:firefox": "npx --yes web-ext@8 run --source-dir dist/firefox",
+    "test": "node tests/run.mjs",
+    "check:version": "node scripts/check-version.mjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hoaphuz/AI-Chat-Exporter-extension.git"
+  },
+  "homepage": "https://github.com/hoaphuz/AI-Chat-Exporter-extension#readme",
+  "bugs": {
+    "url": "https://github.com/hoaphuz/AI-Chat-Exporter-extension/issues"
+  },
+  "author": "hoaphuz"
+}

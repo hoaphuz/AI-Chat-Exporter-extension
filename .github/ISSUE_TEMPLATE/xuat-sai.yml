@@ -1,0 +1,65 @@
+name: "🐞 Trang xuất sai / không nhận diện được"
+description: Báo lỗi khi một trang (Google AI Mode, ChatGPT, Claude…) xuất thiếu, thừa hoặc sai định dạng.
+labels: ["bug", "selector"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn bạn đã báo lỗi! Các trang AI đổi giao diện thường xuyên, nên thông tin cấu trúc trang là thứ giúp sửa nhanh nhất.
+
+        ⚠️ **Đừng dán nội dung hội thoại riêng tư.** Hãy thử lại với một câu hỏi bình thường (ví dụ "cách pha cà phê phin") trước khi gửi file gỡ lỗi.
+  - type: dropdown
+    id: site
+    attributes:
+      label: Trang bị lỗi
+      options:
+        - Google AI Mode
+        - ChatGPT
+        - Claude
+        - Trang khác (ghi rõ bên dưới)
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Trình duyệt
+      options:
+        - Chrome
+        - Firefox
+        - Edge
+        - Cốc Cốc / Brave / khác (Chromium)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản tiện ích
+      placeholder: "0.1.0 (xem trong chrome://extensions hoặc about:addons)"
+  - type: textarea
+    id: what
+    attributes:
+      label: Lỗi là gì?
+      description: Thiếu tin nhắn, lẫn nút bấm/icon, code mất ngôn ngữ, công thức sai, các lượt hỏi bị gộp…
+      placeholder: "Ví dụ: câu hỏi thứ 2 trong AI Mode bị gộp vào câu trả lời đầu tiên."
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Đoạn kết quả bị sai (Markdown)
+      description: Chỉ dán đoạn ngắn liên quan.
+      render: markdown
+  - type: textarea
+    id: debug
+    attributes:
+      label: File gỡ lỗi
+      description: |
+        Trong popup, bấm **"Xuất DOM để gỡ lỗi"**, nén file `debug-*.html` thành .zip rồi kéo thả vào đây.
+        File này chứa nội dung trang, nên chỉ gửi khi hội thoại không có gì riêng tư.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Xác nhận
+      options:
+        - label: Tôi đã kiểm tra và những gì đính kèm không chứa thông tin riêng tư.
+          required: true

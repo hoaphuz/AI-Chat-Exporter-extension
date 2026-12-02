@@ -1,0 +1,10 @@
+node_modules/
+dist/
+tests/output/
+
+# File gỡ lỗi và bản xuất hội thoại thật — chứa nội dung riêng tư
+debug-*.html
+*.export.md
+
+.DS_Store
+Thumbs.db

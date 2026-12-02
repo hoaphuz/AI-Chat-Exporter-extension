@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Giải phương trình bậc hai - ChatGPT</title>
+<style>
+  body { font-family: sans-serif; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  .whitespace-pre-wrap { white-space: pre-wrap; }
+  .katex-mathml { position: absolute; clip: rect(1px,1px,1px,1px); overflow: hidden; height: 1px; width: 1px; }
+  .hidden { display: none; }
+  .flex { display: flex; }
+</style>
+</head>
+<body>
+<main>
+  <article data-testid="conversation-turn-1">
+    <h5 class="sr-only">You said:</h5>
+    <div data-message-author-role="user" data-message-id="u1">
+      <div class="flex"><div class="whitespace-pre-wrap">Giải giúp tớ phương trình x^2 - 5x + 6 = 0
+và viết code Python kiểm tra nhé.
+
+Cảm ơn!</div></div>
+    </div>
+  </article>
+  <article data-testid="conversation-turn-2">
+    <h6 class="sr-only">ChatGPT said:</h6>
+    <div data-message-author-role="assistant" data-message-model-slug="gpt-5" data-message-id="a1">
+      <div class="hidden">Thought for 3 seconds</div>
+      <div class="markdown prose">
+        <h3>Lời giải</h3>
+        <p>Ta có phương trình <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^2 - 5x + 6 = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true">x2−5x+6=0</span></span>. Biệt thức:</p>
+        <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Δ</mi><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\Delta = b^2 - 4ac = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true">Δ=b2−4ac=1</span></span></span>
+        <p>Vậy có <strong>hai nghiệm</strong> phân biệt, <em>đều là số nguyên</em>:</p>
+        <ul>
+          <li><p><code>x1 = 2</code></p></li>
+          <li><p><code>x2 = 3</code></p>
+            <ul><li>Kiểm tra: 3² − 15 + 6 = 0 ✓</li></ul>
+          </li>
+        </ul>
+        <ol start="1">
+          <li>Tính biệt thức</li>
+          <li>Áp dụng công thức nghiệm</li>
+        </ol>
+        <pre class="overflow-visible!"><div class="contain-inline-size rounded-md"><div class="flex items-center text-xs">python</div><div class="sticky top-9"><div><button>Copy code</button><button>Edit</button></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! hljs language-python"><span class="hljs-keyword">import</span> math
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">solve</span>(a, b, c):
+    d = b * b - <span class="hljs-number">4</span> * a * c
+    <span class="hljs-keyword">return</span> sorted([(-b + s * math.sqrt(d)) / (<span class="hljs-number">2</span> * a) <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> (<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>)])
+
+print(solve(<span class="hljs-number">1</span>, -<span class="hljs-number">5</span>, <span class="hljs-number">6</span>))  <span class="hljs-comment"># [2.0, 3.0]</span>
+</code></div></div></pre>
+        <table>
+          <thead><tr><th>Nghiệm</th><th>Giá trị</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+            <tr><td>x₁</td><td>2</td><td>nhỏ hơn | dùng <code>min</code></td></tr>
+            <tr><td>x₂</td><td>3</td><td>lớn hơn</td></tr>
+          </tbody>
+        </table>
+        <blockquote><p>Mẹo: tổng hai nghiệm = <strong>5</strong>, tích = <strong>6</strong> (định lý Vi-ét).</p></blockquote>
+        <p>Xem thêm tại <a href="https://vi.wikipedia.org/wiki/Phương_trình_bậc_hai" target="_blank">Wikipedia</a> hoặc snake_case_name_ok và *dấu sao* trong văn bản.</p>
+      </div>
+      <div class="flex"><button aria-label="Copy">📋</button><span class="sr-only">Copy</span></div>
+    </div>
+  </article>
+  <article data-testid="conversation-turn-3">
+    <div data-message-author-role="user"><div class="whitespace-pre-wrap">Cảm ơn, còn &lt;script&gt; thì sao?</div></div>
+  </article>
+  <article data-testid="conversation-turn-4">
+    <div data-message-author-role="assistant" data-message-model-slug="gpt-5"><div class="markdown"><p>Thẻ <code>&lt;script&gt;</code> sẽ được hiển thị an toàn dưới dạng văn bản.</p></div></div>
+  </article>
+</main>
+</body>
+</html>

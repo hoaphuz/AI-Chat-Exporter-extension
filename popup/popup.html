@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>AI Chat Exporter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img src="../icons/icon-48.png" alt="" width="32" height="32">
+    <div>
+      <h1>AI Chat Exporter</h1>
+      <p id="site" class="muted">Đang kiểm tra trang…</p>
+    </div>
+  </header>
+
+  <section id="info" class="card" hidden>
+    <div id="title" class="title"></div>
+    <div id="meta" class="muted small"></div>
+  </section>
+
+  <section class="actions">
+    <button class="btn primary" data-fmt="md"><b>Markdown</b><span>.md</span></button>
+    <button class="btn primary" data-fmt="html"><b>HTML</b><span>trình bày đẹp</span></button>
+    <button class="btn" data-fmt="json"><b>JSON</b><span>dữ liệu thô</span></button>
+    <button class="btn" data-fmt="copy"><b>Sao chép</b><span>Markdown</span></button>
+  </section>
+
+  <details class="opts">
+    <summary>Tuỳ chọn</summary>
+    <label><input type="checkbox" id="loadAll"> Cuộn để tải toàn bộ tin nhắn cũ</label>
+    <label><input type="checkbox" id="selectionOnly"> Chỉ xuất phần đang bôi đen</label>
+    <label><input type="checkbox" id="frontMatter"> Thêm YAML front matter (Markdown)</label>
+    <label><input type="checkbox" id="includeSources"> Thêm danh sách nguồn</label>
+    <label><input type="checkbox" id="saveAs"> Hỏi nơi lưu file</label>
+    <div class="row">
+      <label for="lang">Nhãn</label>
+      <select id="lang"><option value="vi">Tiếng Việt</option><option value="en">English</option></select>
+    </div>
+    <div class="row">
+      <label for="theme">Giao diện HTML</label>
+      <select id="theme"><option value="auto">Theo hệ thống</option><option value="light">Sáng</option><option value="dark">Tối</option></select>
+    </div>
+  </details>
+
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <footer>
+    <button id="debug" class="link" title="Lưu cấu trúc trang để chỉnh bộ nhận diện khi trang đổi giao diện">Xuất DOM để gỡ lỗi</button>
+  </footer>
+
+  <script src="render.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
