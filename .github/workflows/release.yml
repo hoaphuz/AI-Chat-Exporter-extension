@@ -1,8 +1,8 @@
 name: Release
 
-# Phát hành: sửa "version" trong manifest.json và package.json, commit, rồi
+# Release: bump "version" in manifest.json and package.json, commit, then
 #   git tag v0.2.0 && git push origin v0.2.0
-# Workflow sẽ build, kiểm thử và tạo GitHub Release kèm 2 file zip.
+# This workflow builds, tests and creates a GitHub Release with the 2 zip files.
 
 on:
   push:
@@ -21,22 +21,22 @@ jobs:
         with:
           node-version: 22
 
-      - name: Kiểm tra tag khớp phiên bản
+      - name: Check tag matches version
         run: node scripts/check-version.mjs "${GITHUB_REF_NAME}"
 
       - name: Build
         run: node scripts/build.mjs
 
-      - name: Lint bản Firefox
+      - name: Lint Firefox package
         run: npx --yes web-ext@8 lint --source-dir dist/firefox
 
-      - name: Kiểm thử
+      - name: Test
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
           node tests/run.mjs
 
-      - name: Tạo GitHub Release
+      - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

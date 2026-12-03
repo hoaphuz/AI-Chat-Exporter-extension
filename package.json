@@ -9,6 +9,7 @@
     "lint:firefox": "npx --yes web-ext@8 lint --source-dir dist/firefox",
     "run:firefox": "npx --yes web-ext@8 run --source-dir dist/firefox",
     "test": "node tests/run.mjs",
+    "setup:tests": "node scripts/setup-playwright.mjs",
     "check:version": "node scripts/check-version.mjs"
   },
   "license": "MIT",

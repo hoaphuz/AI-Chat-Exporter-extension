@@ -8,6 +8,7 @@
  * www.google.com) để adapter nhận diện như khi chạy thật.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,16 +16,23 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'tests', 'output');
 mkdirSync(OUT, { recursive: true });
 
+// PLAYWRIGHT_DIR: thư mục chứa node_modules cài Playwright ở ngoài dự án
+// (hữu ích khi dự án nằm trên ổ đồng bộ như Google Drive).
 let chromium;
-try {
-  ({ chromium } = await import('playwright'));
-} catch {
+const loaders = [() => import('playwright'), () => import('playwright-core')];
+if (process.env.PLAYWRIGHT_DIR) {
+  const req = createRequire(join(process.env.PLAYWRIGHT_DIR, 'index.js'));
+  loaders.unshift(() => req('playwright'), () => req('playwright-core'));
+}
+for (const load of loaders) {
   try {
-    ({ chromium } = await import('playwright-core'));
-  } catch {
-    console.error('Cần cài Playwright: npm i -D playwright && npx playwright install chromium');
-    process.exit(1);
-  }
+    ({ chromium } = await load());
+    break;
+  } catch { /* thử cách tiếp theo */ }
+}
+if (!chromium) {
+  console.error('Playwright is required: npm i -D playwright && npx playwright install chromium (or set PLAYWRIGHT_DIR)');
+  process.exit(1);
 }
 
 const CONTENT = [
@@ -96,11 +104,11 @@ for (const c of CASES) {
   const errs = [];
   const roles = res.conv.messages.map((m) => m.role);
   if (JSON.stringify(roles) !== JSON.stringify(c.roles)) errs.push(`roles = ${JSON.stringify(roles)}`);
-  for (const s of c.has) if (!res.md.includes(s)) errs.push(`thiếu: ${JSON.stringify(s)}`);
-  for (const s of c.not) if (res.md.includes(s)) errs.push(`không được có: ${JSON.stringify(s)}`);
+  for (const s of c.has) if (!res.md.includes(s)) errs.push(`missing: ${JSON.stringify(s)}`);
+  for (const s of c.not) if (res.md.includes(s)) errs.push(`must not contain: ${JSON.stringify(s)}`);
   if (c.model && res.conv.model !== c.model) errs.push(`model = ${res.conv.model}`);
   if (c.sources != null && res.conv.sources.length !== c.sources) errs.push(`sources = ${res.conv.sources.length}`);
-  if ((res.html.match(/<script/gi) || []).length !== 1) errs.push('HTML chứa <script> lạ (chỉ được có script của file xuất)');
+  if ((res.html.match(/<script/gi) || []).length !== 1) errs.push('HTML contains an unexpected <script> (only the export file\'s own script is allowed)');
 
   const view = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await view.setContent(res.html);
@@ -112,7 +120,7 @@ for (const c of CASES) {
     failed++;
     console.log(`✘ ${c.name}\n  - ${errs.join('\n  - ')}`);
   } else {
-    console.log(`✔ ${c.name}: ${roles.length} tin nhắn · "${res.conv.title}" · ${res.name}`);
+    console.log(`✔ ${c.name}: ${roles.length} messages · "${res.conv.title}" · ${res.name}`);
   }
 }
 

@@ -112,5 +112,5 @@ for (const [target, transform] of Object.entries(TARGETS)) {
     .map((p) => ({ name: relative(out, p).split(sep).join('/'), data: readFileSync(p) }));
   const zipPath = join(DIST, `ai-chat-exporter-${target}-v${m.version}.zip`);
   writeFileSync(zipPath, makeZip(files));
-  console.log(`✔ ${target}: ${files.length} file → ${relative(ROOT, zipPath)}`);
+  console.log(`✔ ${target}: ${files.length} files → ${relative(ROOT, zipPath)}`);
 }
