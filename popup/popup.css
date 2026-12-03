@@ -42,3 +42,10 @@ body {
 #status .warn { color: var(--warn); display: block; margin-top: 4px; }
 footer { margin-top: 10px; text-align: right; }
 .link { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; text-decoration: underline; }
+
+.ic { display: inline-flex; }
+.ic svg { width: 18px; height: 18px; }
+.btn .ic { margin-bottom: 4px; opacity: .9; }
+.opts summary .ic, .link .ic { vertical-align: -3px; margin-right: 6px; }
+.opts summary .ic svg, .link .ic svg { width: 15px; height: 15px; }
+.link { display: inline-flex; align-items: center; }

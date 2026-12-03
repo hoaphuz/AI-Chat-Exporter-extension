@@ -1,5 +1,7 @@
 # AI Chat Exporter
 
+<p align="center"><img src="assets/logo/icon.svg" width="96" alt=""></p>
+
 [![CI](https://github.com/hoaphuz/AI-Chat-Exporter-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/hoaphuz/AI-Chat-Exporter-extension/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/hoaphuz/AI-Chat-Exporter-extension?include_prereleases)](https://github.com/hoaphuz/AI-Chat-Exporter-extension/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
